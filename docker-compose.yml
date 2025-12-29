@@ -1,0 +1,21 @@
+services:
+  keycloak:
+    container_name: keycloak_demo
+    image: quay.io/keycloak/keycloak:25.0.5
+    ports:
+      - 9090:8080
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    volumes:
+      # Persistent Keycloak runtime data
+      - keycloak_data:/opt/keycloak/data
+
+      # Realm import file (must NOT be masked)
+      - ./realm-demo.json:/opt/keycloak/data/import/realm-demo.json:ro
+    command:
+      - start-dev
+      - --import-realm
+
+volumes:
+  keycloak_data:

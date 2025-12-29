@@ -1,0 +1,103 @@
+{
+  // === REALM CONFIGURATION ===
+  "realm": "realm-demo", // Unique identifier - part of URLs, issuer claims, and token audiences.
+  "enabled": true, // Enables/disables entire realm. If false, no authentication or token issuance is allowed.
+  "displayName": "Realm Demo", // displayed in Admin Console UI. Does not affect tokens or URLs.
+
+  // "external" = HTTPS for non-localhost requests.
+  // "none" = HTTP for no requests.
+  // "all" = HTTPS for all requests.
+  "sslRequired": "external",
+
+  "registrationAllowed": false, // true = unauthenticated users can create accounts - Typically false in enterprise env's
+  "loginWithEmailAllowed": true, // Allows login using email instead of username - Keycloak still stores usernames.
+  "duplicateEmailsAllowed": false, // Prevents users from using/sharing same email address.
+  "resetPasswordAllowed": true, // true = Users can password reset. false = only admin can reset passwords.
+  "editUsernameAllowed": false, // Prevents changing username after creation.
+
+  // === AUTHORIZATION: REALM ROLES ===
+  "roles": {   // Realm roles apply globally across all clients - included in access tokens when mapped.
+    "realm": [
+      {
+        "name": "role_user", // Generic role for authenticated users - Often assigned automatically by applications.
+        "description": "Default user role"
+      },
+      {
+        "name": "role_admin", // Elevated role intended for administrative privileges - Often for applications or Keycloak itself.
+        "description": "Administrator role"
+      }
+    ]
+  },
+
+  "realmRoles": ["admin"], // to allow admin to login directly to new realm
+
+  // === CLIENT CONFIGURATION ===
+  "clients": [   // Clients represent applications that authenticate against Keycloak.
+    {
+      "clientId": "demo", // Client identifier used by applications during OAuth - Appears as the "aud" (audience) in tokens.
+      "enabled": true, // Enables or disables this client - Disabled clients cannot authenticate.
+      "protocol": "openid-connect", // Authentication protocol used - "openid-connect" is OAuth2 + OIDC.
+      "publicClient": true, // Public clients dont use client secret - Suitable for SPAs, mobile apps, and browser-based apps.
+      "redirectUris": ["http://localhost:8080/*"], // Allowed redirect URIs after authentication - "*" allows all redirects (unsafe outside development).
+      "webOrigins": ["http://localhost:8080"], // Allowed CORS requests - "*" allows all origins (unsafe in production).
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false
+    }
+  ],
+
+
+  // === USER BOOTSTRAP ===
+  // Users created at import time - Useful for initial admin or service accounts.
+  "users": [
+    {
+      "username": "admin", // Username of the first user
+      "enabled": true, // User account is enabled
+      "emailVerified": true, // Email verification status
+      "credentials": [ // Array of credentials for the user
+        {
+          "type": "password", // Credential type
+          "value": "admin", // Password value
+          "temporary": false // Password is permanent, not temporary
+        }
+      ],
+      "realmRoles": ["admin"], // Roles assigned to this user
+      "firstName": "Admin", // User's first name
+      "lastName": "User", // User's last name
+      "email": "admin@example.com" // User's email
+    },
+    {
+      "username": "user", // Username of the second user
+      "enabled": true, // User account is enabled
+      "emailVerified": true, // Email verification status
+      "credentials": [ // Array of credentials for the user
+        {
+          "type": "password", // Credential type
+          "value": "user", // Password value
+          "temporary": false // Password is permanent
+        }
+      ],
+      "realmRoles": ["user"], // Roles assigned to this user
+      "firstName": "Regular", // User's first name
+      "lastName": "User", // User's last name
+      "email": "user@example.com" // User's email
+    },
+    {
+      "username": "admin_user", // Username of the third user
+      "enabled": true, // User account is enabled
+      "emailVerified": true, // Email verification status
+      "credentials": [ // Array of credentials for the user
+        {
+          "type": "password", // Credential type
+          "value": "admin_user", // Password value
+          "temporary": false // Password is permanent
+        }
+      ],
+      "realmRoles": ["admin", "user"], // Roles assigned to this user
+      "firstName": "Admin", // User's first name
+      "lastName": "UserCombo", // User's last name
+      "email": "admin_user@example.com" // User's email
+    }
+  ]
+}
