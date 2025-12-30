@@ -12,11 +12,11 @@
   "roles": {
     "realm": [
       {
-        "name": "role_user",
+        "name": "user",
         "description": "Default user role"
       },
       {
-        "name": "role_admin",
+        "name": "admin",
         "description": "Administrator role"
       }
     ]
@@ -27,8 +27,14 @@
       "clientId": "demo",
       "enabled": true,
       "protocol": "openid-connect",
-      "publicClient": true,
-      "redirectUris": ["http://localhost:8080/*"],
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-example-secret-1234567890",
+      "publicClient": false,
+      "redirectUris": [
+        "http://localhost:8080/",
+        "http://localhost:8080/menu",
+        "http://localhost:8080/login/oauth2/code/keycloak"
+      ],
       "webOrigins": ["http://localhost:8080"],
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
@@ -49,7 +55,7 @@
           "temporary": false
         }
       ],
-      "realmRoles": ["admin", "role_admin"],
+      "realmRoles": ["admin", "user"],
       "firstName": "Admin",
       "lastName": "User",
       "email": "admin@example.com"
@@ -65,26 +71,10 @@
           "temporary": false
         }
       ],
-      "realmRoles": ["user", "role_user"],
+      "realmRoles": ["user"],
       "firstName": "Regular",
       "lastName": "User",
       "email": "user@example.com"
-    },
-    {
-      "username": "admin_user",
-      "enabled": true,
-      "emailVerified": true,
-      "credentials": [
-        {
-          "type": "password",
-          "value": "admin_user",
-          "temporary": false
-        }
-      ],
-      "realmRoles": ["admin", "user", "role_admin", "role_user"],
-      "firstName": "Admin",
-      "lastName": "UserCombo",
-      "email": "admin_user@example.com"
     }
   ]
 }
