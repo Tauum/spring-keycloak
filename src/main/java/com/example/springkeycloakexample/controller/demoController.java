@@ -1,15 +1,10 @@
 package com.example.springkeycloakexample.controller;
 
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.ui.Model;
-import java.util.stream.Collectors;
 
 /**
  * handles web requests related to the home and menu pages of the food ordering application.
@@ -45,24 +40,4 @@ public class demoController {
 		return "menu";
 	}
 
-	@GetMapping("/hello")
-	public ResponseEntity<String> hello(Authentication authentication) {
-		String roles = authentication.getAuthorities().stream()
-					.map(GrantedAuthority::getAuthority)
-					.collect(Collectors.joining(", "));
-
-		return ResponseEntity.ok("Hello! Your roles are: " + roles);
-	}
-
-	@GetMapping("/user")
-	@PreAuthorize("hasRole('role_user')")
-	public ResponseEntity<String> helloUser() {
-		return ResponseEntity.ok("Hello From User!");
-	}
-
-	@GetMapping("/admin")
-	@PreAuthorize("hasRole('role_admin')")
-	public ResponseEntity<String> helloAdmin() {
-		return ResponseEntity.ok("Hello From Admin!");
-	}
 }
